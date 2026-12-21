@@ -1,17 +1,32 @@
-<div align="center">
-  <img src="assets/logo.svg" alt="go-commerce-engine logo" width="160" />
-  <h1>go-commerce-engine</h1>
-  <p>
-    <strong>High-concurrency e-commerce backend built with Go &amp; PostgreSQL</strong><br/>
-    Featuring connection pooling (<code>pgxpool</code>), flexible <code>JSONB</code> product attributes, Dockerized PostgreSQL 16, and clean RESTful handlers.
-  </p>
-  <p>
-    <img src="https://img.shields.io/badge/Go-1.27.5-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go Version" />
-    <img src="https://img.shields.io/badge/PostgreSQL-16--alpine-336791?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 16" />
-    <img src="https://img.shields.io/badge/Driver-pgx%2Fv5-blue?style=flat-square" alt="pgx v5" />
-    <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose" />
-  </p>
-</div>
+# ⚡ go-commerce-engine
+
+![Go](https://img.shields.io/badge/Go-1.27.5-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?style=for-the-badge&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![pgx](https://img.shields.io/badge/Driver-pgx%2Fv5-1F425F?style=for-the-badge)
+
+> **go-commerce-engine** is a high-concurrency e-commerce backend built with **Go (`net/http`)** and **PostgreSQL 16**, featuring `pgxpool` connection pooling, flexible `JSONB` product attributes, database-level constraints, and Dockerized local infrastructure.
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart LR
+    Client["Client (curl / REST)"] -->|HTTP :8080| Router["net/http Router\n(cmd/api/main.go)"]
+    Router --> Handlers["HTTP Handlers\n(internal/handlers)"]
+    Handlers <--> DTO["DTOs\n(internal/dto)"]
+    Handlers -->|Context Timeout 3-5s| Pool["pgxpool\nConnection Pool"]
+    Pool -->|TCP :5432| DB[("PostgreSQL 16\nDocker Container")]
+
+    subgraph DBTables["PostgreSQL Schema (001_init.sql)"]
+        Users["users\n(ENUM user_role)"]
+        Productions["productions\n(JSONB features, CHECK)"]
+        Orders["orders\n(FKs, amount > 0)"]
+    end
+
+    DB --- DBTables
+```
 
 ---
 
