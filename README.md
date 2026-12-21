@@ -1,4 +1,7 @@
-# ⚡ go-commerce-engine
+<div align="center">
+  <img src="assets/logo.svg" alt="go-commerce-engine logo" width="160" />
+  <h1>go-commerce-engine</h1>
+</div>
 
 ![Go](https://img.shields.io/badge/Go-1.27.5-00ADD8?style=for-the-badge&logo=go&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?style=for-the-badge&logo=postgresql&logoColor=white)
@@ -132,4 +135,16 @@ curl -X POST http://localhost:8080/login \
 
 ## 💻 Development Environment
 
-Built and tested on **CachyOS Linux (Arch-based)** with Go `1.27.5` and Dockerized PostgreSQL 16.
+Built and tested on **CachyOS Linux (Arch-based)** with Hyprland, Kitty, Go `1.27.5`, and Dockerized PostgreSQL 16.
+
+<details>
+<summary><strong>System Specs (<code>fastfetch</code>)</strong></summary>
+<br/>
+<img src="assets/screenshots/Os.png" alt="Development Environment fastfetch" />
+</details>
+
+<details>
+<summary><strong>Docker Compose Configuration (<code>docker-compose.yml</code>)</strong></summary>
+<br/>
+<img src="assets/screenshots/docker-compose.jpg" alt="Docker Compose configuration" />
+</details>
