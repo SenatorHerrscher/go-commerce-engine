@@ -12,20 +12,21 @@
 
 ---
 
-## ✨ Features
+## ✅ Implemented
 
-### Currently Implemented
-- **Standard Library HTTP Router (`net/http`):** Method-based routing (`POST /users`, `GET /users`, `POST /login`, `GET /productions`) with per-request context timeouts.
-- **High-Performance PostgreSQL Pool:** Powered by `github.com/jackc/pgx/v5/pgxpool` for efficient database connection reuse.
-- **Flexible Product Catalog (`JSONB`):** Products store arbitrary, category-specific metadata in PostgreSQL `JSONB` (e.g., GPU VRAM/outputs, TV resolution/panel, keyboard layout/switches).
-- **Database-Level Integrity:** `CHECK` constraints (`price >= 0`, `stock >= 0`, `amount > 0`), `user_role` ENUM (`customer`, `warehouse_operator`, `admin`), and structured PostgreSQL error handling (`23505` conflict, `23502` missing fields).
-- **Dockerized Database & Auto-Seeding:** One-command PostgreSQL 16 setup via `docker-compose.yml` with automatic schema creation and seed data (`migrations/001_init.sql`).
+- `POST /users` — register (`201`, `409`, `400`)
+- `GET /users` — list
+- `POST /login` — email + password check
+- `GET /productions` — JSONB features, stock
+- Docker + PostgreSQL 16 setup
 
-### Roadmap / In Progress
-- [ ] **Atomic Order Processing:** Pessimistic locking (`SELECT ... FOR UPDATE`) inside database transactions for race-free stock deduction.
-- [ ] **JWT Authentication & RBAC:** Replace `user_id` in order payloads with JWT-verified user context and role guards.
-- [ ] **GIN Indexing on `JSONB`:** Fast attribute-based product filtering.
-- [ ] **iyzico Sandbox Integration:** Payment gateway flow for checkout.
+## 🚧 In Progress / Roadmap
+
+- [ ] `POST /orders` — atomic stock deduction (race condition)
+- [ ] `FOR UPDATE` / `SKIP LOCKED` — pessimistic locking
+- [ ] JWT authentication + RBAC
+- [ ] GIN index on JSONB
+- [ ] `vegeta` load tests
 
 ---
 
