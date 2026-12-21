@@ -9,27 +9,6 @@
 
 ---
 
-## 🏗️ System Architecture
-
-```mermaid
-flowchart LR
-    Client["Client (curl / REST)"] -->|HTTP :8080| Router["net/http Router\n(cmd/api/main.go)"]
-    Router --> Handlers["HTTP Handlers\n(internal/handlers)"]
-    Handlers <--> DTO["DTOs\n(internal/dto)"]
-    Handlers -->|Context Timeout 3-5s| Pool["pgxpool\nConnection Pool"]
-    Pool -->|TCP :5432| DB[("PostgreSQL 16\nDocker Container")]
-
-    subgraph DBTables["PostgreSQL Schema (001_init.sql)"]
-        Users["users\n(ENUM user_role)"]
-        Productions["productions\n(JSONB features, CHECK)"]
-        Orders["orders\n(FKs, amount > 0)"]
-    end
-
-    DB --- DBTables
-```
-
----
-
 ## ✨ Features
 
 ### Currently Implemented
@@ -153,10 +132,4 @@ curl -X POST http://localhost:8080/login \
 
 ## 💻 Development Environment
 
-Built and tested on **CachyOS Linux (Arch-based)** with Hyprland, Kitty, Go `1.27.5`, and Dockerized PostgreSQL 16.
-
-<details>
-<summary><strong>System Specs (<code>fastfetch</code>)</strong></summary>
-<br/>
-<img src="assets/screenshots/Os.png" alt="Development Environment fastfetch" />
-</details>
+Built and tested on **CachyOS Linux (Arch-based)** with Go `1.27.5` and Dockerized PostgreSQL 16.
