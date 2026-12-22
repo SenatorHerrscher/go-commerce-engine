@@ -8,29 +8,30 @@
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![pgx](https://img.shields.io/badge/Driver-pgx%2Fv5-1F425F?style=for-the-badge)
 
-> **go-commerce-engine** is a high-concurrency e-commerce backend built with **Go (`net/http`)** and **PostgreSQL 16**, featuring `pgxpool` connection pooling, flexible `JSONB` product attributes, database-level constraints, and Dockerized local infrastructure.
+> **go-commerce-engine** is a work-in-progress e-commerce backend built with **Go (`net/http`)** and **Dockerized PostgreSQL 16**. Currently, only user registration/login, product listing with `JSONB` attributes, and database schema setup are implemented; pessimistic locking, order transactions, and payment integration are not implemented yet.
 
 ---
 
-## ✅ Implemented
+## Implemented
 
 - `POST /users` — register (`201`, `409`, `400`)
-- `GET /users` — list
-- `POST /login` — email + password check
-- `GET /productions` — JSONB features, stock
+- `GET /users` — list (dev-only — password hashing & JWT pending)
+- `POST /login` — email + password check (dev-only — password hashing & JWT pending)
+- `GET /products` — JSONB features, stock
 - Docker + PostgreSQL 16 setup
 
-## 🚧 In Progress / Roadmap
+## In Progress / Roadmap
 
-- [ ] `POST /orders` — atomic stock deduction (race condition)
+- [ ] `POST /orders` — atomic stock deduction
 - [ ] `FOR UPDATE` / `SKIP LOCKED` — pessimistic locking
-- [ ] JWT authentication + RBAC
+- [ ] Password hashing (`bcrypt`) & JWT authentication + RBAC
 - [ ] GIN index on JSONB
 - [ ] `vegeta` load tests
+- [ ] iyzico Sandbox integration
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 go-commerce-engine/
@@ -39,14 +40,14 @@ go-commerce-engine/
 │       └── main.go              # Application entrypoint, DB pool & HTTP routes
 ├── internal/
 │   ├── dto/
-│   │   └── dto.go               # Request/Response structs (Users, Login, Productions, Orders)
+│   │   └── dto.go               # Request/Response structs (Users, Login, Products, Orders)
 │   └── handlers/
 │       └── handlers.go          # HTTP handlers & PostgreSQL error mapping
 ├── migrations/
 │   └── 001_init.sql             # Schema (ENUM, tables, constraints) & seed data
 ├── assets/
 │   ├── logo.svg                 # Project logo
-│   └── screenshots/             # API curl outputs & dev environment
+│   └── screenshots/             # API curl outputs
 ├── docker-compose.yml           # PostgreSQL 16 Alpine container + healthcheck
 ├── .env.example                 # Environment variable template
 ├── go.mod
@@ -55,7 +56,7 @@ go-commerce-engine/
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Start PostgreSQL with Docker
 ```bash
@@ -80,20 +81,20 @@ The server starts listening on `http://localhost:8080`.
 
 ---
 
-## 📡 API Endpoints
+## API Endpoints
 
 | Method | Endpoint | Description | Status Codes |
 | :--- | :--- | :--- | :--- |
 | `POST` | `/users` | Register a new user (`customer` by default) | `201`, `400`, `409`, `500` |
 | `GET` | `/users` | List all registered users | `200`, `500` |
 | `POST` | `/login` | Authenticate user by email & password | `200`, `400`, `401`, `500` |
-| `GET` | `/productions` | List all products with `JSONB` features | `200`, `500` |
+| `GET` | `/products` | List all products with `JSONB` features | `200`, `500` |
 
 ### Example Requests
 
-**List Products (`GET /productions`):**
+**List Products (`GET /products`):**
 ```bash
-curl http://localhost:8080/productions | jq
+curl http://localhost:8080/products | jq
 ```
 
 **Create User (`POST /users`):**
@@ -103,7 +104,7 @@ curl -X POST http://localhost:8080/users \
   -d '{"name":"Ali","email":"ali@mail.com","password":"12345"}'
 ```
 
-**Login (`POST /login`):**
+**Login (`POST /login`)** *(seed user from `migrations/001_init.sql`):*
 ```bash
 curl -X POST http://localhost:8080/login \
   -H "Content-Type: application/json" \
@@ -112,12 +113,12 @@ curl -X POST http://localhost:8080/login \
 
 ---
 
-## 📸 API Output Screenshots
+## API Output Screenshots
 
 <details>
-<summary><strong>1. Product Catalog with JSONB Features (<code>GET /productions</code>)</strong></summary>
+<summary><strong>1. Product Catalog with JSONB Features (<code>GET /products</code>)</strong></summary>
 <br/>
-<img src="assets/screenshots/curl1.png" alt="GET /productions output" />
+<img src="assets/screenshots/curl1.png" alt="GET /products output" />
 </details>
 
 <details>
@@ -127,25 +128,13 @@ curl -X POST http://localhost:8080/login \
 </details>
 
 <details>
-<summary><strong>3. User Registration &amp; Duplicate Email Handling (<code>POST /users</code> → 201 / 409)</strong></summary>
+<summary><strong>3. User Registration &amp; Duplicate Email Handling (<code>POST /users</code> -> 201 / 409)</strong></summary>
 <br/>
 <img src="assets/screenshots/curl5.png" alt="POST /users 201 and 409 conflict" />
 </details>
 
 ---
 
-## 💻 Development Environment
+## Development Environment
 
-Built and tested on **CachyOS Linux (Arch-based)** with Hyprland, Kitty, Go `1.27.5`, and Dockerized PostgreSQL 16.
-
-<details>
-<summary><strong>System Specs (<code>fastfetch</code>)</strong></summary>
-<br/>
-<img src="assets/screenshots/Os.png" alt="Development Environment fastfetch" />
-</details>
-
-<details>
-<summary><strong>Docker Compose Configuration (<code>docker-compose.yml</code>)</strong></summary>
-<br/>
-<img src="assets/screenshots/docker-compose.jpg" alt="Docker Compose configuration" />
-</details>
+Tested on CachyOS Linux, Go 1.27.5, Docker, and PostgreSQL 16.

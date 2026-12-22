@@ -103,7 +103,7 @@ func LoginHandler(pool *pgxpool.Pool) http.HandlerFunc {
 		json.NewEncoder(w).Encode(dto.OutputLogin{Id: id, Name: name, Role: role})
 	}
 }
-func GetProductions(pool *pgxpool.Pool) http.HandlerFunc {
+func GetProducts(pool *pgxpool.Pool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		ctx, cancel := context.WithTimeout(r.Context(), 3*time.Second)
 		defer cancel()
@@ -114,17 +114,17 @@ func GetProductions(pool *pgxpool.Pool) http.HandlerFunc {
 			return
 		}
 		defer rows.Close()
-		producitons := []dto.OnputProduction{}
+		products := []dto.OnputProduction{}
 		for rows.Next() {
 			var p dto.OnputProduction
 			if err := rows.Scan(&p.Id, &p.Name, &p.Price, &p.Stock, &p.Features, &p.Created_at); err != nil {
 				fmt.Println("Scan error:", err)
 				continue
 			}
-			producitons = append(producitons, p)
+			products = append(products, p)
 		}
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(producitons)
+		json.NewEncoder(w).Encode(products)
 	}
 
 }
