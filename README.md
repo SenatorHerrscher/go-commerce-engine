@@ -8,7 +8,7 @@
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![pgx](https://img.shields.io/badge/Driver-pgx%2Fv5-1F425F?style=for-the-badge)
 
-> **go-commerce-engine** is a work-in-progress e-commerce backend built with **Go (`net/http`)** and **Dockerized PostgreSQL 16**. Currently, only user registration/login, product listing with `JSONB` attributes, and database schema setup are implemented; pessimistic locking, order transactions, and payment integration are not implemented yet.
+> WIP e-commerce backend built with Go (net/http), PostgreSQL 16 (pgxpool), and Docker. Planned: atomic orders, FOR UPDATE locking, JWT, JSONB indexing, and iyzico Sandbox.
 
 ---
 
