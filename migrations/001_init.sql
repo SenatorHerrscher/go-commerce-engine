@@ -22,11 +22,22 @@ CREATE TABLE productions(
 CREATE TABLE orders(
     id SERIAL PRIMARY KEY,
     user_id INT NOT NULL REFERENCES users(id),
-    productions_id INT NOT NULL REFERENCES productions(id),
-    amount INT NOT NULL CHECK(amount>0),
-    all_price NUMERIC(10,2) NOT NULL,
+    all_price NUMERIC(10,2) NOT NULL CHECK(all_price >0),
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+CREATE TABLE order_items( /*<--- Orders kalemleri*/
+    id SERIAL PRIMARY KEY,
+    order_id INT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+    productions_id INT NOT NULL REFERENCES productions(id),
+    amount INT NOT NULL CHECK(amount>0),
+    unit_price NUMERIC(10,2)NOT NULL CHECK(unit_price>0)
+);
+
+CREATE INDEX idx_order_items_order_id/*idx_tabloadi_satiradi*/ ON order_items (order_id);
+CREATE INDEX idex_order_items_productions_id ON order_items(productions_id);
+CREATE INDEX idex_orders_user_id ON orders(user_id);
+
 
 INSERT INTO users(name, email, password,role) VALUES
 ('arda', 'arda@mail.com', '123456','customer'),
@@ -53,3 +64,5 @@ INSERT INTO productions(name,price,features) VALUES('AMD Radeon RX 7700 XT 12GB'
 '{"brand":"AKKO",
 "Switches":"red",
 "Layout":"US ANSII"}'::jsonb);
+
+UPDATE productions SET stock=20;

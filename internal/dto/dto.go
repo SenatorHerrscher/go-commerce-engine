@@ -1,6 +1,10 @@
 package dto
 
-import "time"
+import (
+	"time"
+
+	"github.com/shopspring/decimal"
+)
 
 // giris yap
 type InputUser struct {
@@ -28,23 +32,31 @@ type OutputLogin struct {
 type OnputProduction struct {
 	Id         int                    `json:"id"`
 	Name       string                 `json:"name"`
-	Price      float64                `json:"price"`
+	Price      decimal.Decimal        `json:"price"`
 	Stock      int                    `json:"stock"`
 	Features   map[string]interface{} `json:"features"`
 	Created_at time.Time              `json:"created_at"`
 }
 
 // alisveris verisi gonder
-type InputOrders struct {
-	UserId        int `json:"user_id"` //<---JWT is gonna change that....
+type OrdersItemsInput struct {
 	ProductionsId int `json:"productions_id"`
 	Amount        int `json:"amount"`
 }
+type InputOrders struct {
+	UserId int                `json:"user_id"` //<-- JWT buraya
+	Items  []OrdersItemsInput `json:"items"`
+}
+type OrdersItemsOutput struct {
+	ProductionsId int             `json:"productions_id"`
+	Amount        int             `json:"amount"`
+	UnitPrice     decimal.Decimal `json:"unitprice"`
+}
 type OutputOrders struct {
-	ID             int       `json:"id"`
-	User_id        int       `json:"user_id"`
-	Productions_id int       `json:"productions_id"`
-	Amount         int       `json:"amount"`
-	AllPrice       float64   `json:"all_price"`
-	CreatedAt      time.Time `json:"created_at"`
+	Id        int                 `json:"id"`
+	UserId    int                 `json:"user_id"`
+	UserName  string              `json:"username,omitempty"` //<-- null gelirse atla
+	AllPrice  decimal.Decimal     `json:"allprice"`
+	Items     []OrdersItemsOutput `json:"items"`
+	CreatedAt time.Time           `json:"created_at"`
 }
