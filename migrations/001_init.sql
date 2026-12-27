@@ -38,12 +38,18 @@ CREATE INDEX idx_order_items_order_id/*idx_tabloadi_satiradi*/ ON order_items (o
 CREATE INDEX idex_order_items_productions_id ON order_items(productions_id);
 CREATE INDEX idex_orders_user_id ON orders(user_id);
 
+INSERT INTO users(name, email, password, role) VALUES
+('arda', 'arda@mail.com', '$2a$10$ho5B/g1TSimpLev8ReEOcuScYIU3G1WPiiLJUbcTjEuuVHm.kX6Ou', 'customer'),
+('mehmet', 'mehmet@mail.com', '$2a$10$rJXAzThec66wjUry1QJoAOiult47trIkBeDLMT9k7UEbwrzjTAoT2', 'warehouse_operator'),
+('sinem', 'sinem@mail.com', '$2a$10$8v.RJGNOhITndvl2BXJkeewuDeZJp.fpEC/qcYEmgoNAWc/j7dyu2', 'admin');
 
+
+/* <-----BRYCPT ile artik kullanilmiyor...
 INSERT INTO users(name, email, password,role) VALUES
 ('arda', 'arda@mail.com', '123456','customer'),
 ('mehmet', 'mehmet@mail.com', '123456','warehouse_operator'),
 ('sinem', 'sinem@mail.com', '123456','admin');
-
+*/
 INSERT INTO productions(name,price,features) VALUES('AMD Radeon RX 7700 XT 12GB',18499.90,
 '{"brand":"AMD",
 "vram_gb":"12",

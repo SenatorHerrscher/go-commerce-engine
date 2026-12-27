@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"os"
 	"shopping-api/internal/handlers"
+	"shopping-api/internal/middleware"
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -33,14 +34,19 @@ func main() {
 		os.Exit(1)
 	}
 	defer pool.Close()
+
+	// --- Public (auth gerekmez) ---
 	http.HandleFunc("POST /users", handlers.CreateUserHandler(pool))
 	http.HandleFunc("GET /users", handlers.GetUsers(pool))
 	http.HandleFunc("POST /login", handlers.LoginHandler(pool))
 	http.HandleFunc("GET /productions", handlers.GetProductions(pool))
-	http.HandleFunc("POST /orders", handlers.OrderHandler(pool))
+
+	// --- Protected (JWT gerekir) ---
+	http.Handle("POST /orders", middleware.AuthMiddleware(handlers.OrderHandler(pool)))
+	http.Handle("GET /orders", middleware.AuthMiddleware(handlers.GetOrders(pool)))
+
 	println("Dinlemede....")
 	if err := http.ListenAndServe(":8080", nil); err != nil {
 		fmt.Println("Server Error:", err)
 	}
-
 }

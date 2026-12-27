@@ -44,8 +44,7 @@ type OrdersItemsInput struct {
 	Amount        int `json:"amount"`
 }
 type InputOrders struct {
-	UserId int                `json:"user_id"` //<-- JWT buraya
-	Items  []OrdersItemsInput `json:"items"`
+	Items []OrdersItemsInput `json:"items"`
 }
 type OrdersItemsOutput struct {
 	ProductionsId int             `json:"productions_id"`
