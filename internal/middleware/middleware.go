@@ -19,11 +19,12 @@ func AuthMiddleware(next http.Handler) http.HandlerFunc {
 			http.Error(w, "Authorization header required", http.StatusUnauthorized)
 			return
 		}
-		parts := strings.Split(authHandler, " ")
+		parts := strings.Fields(authHandler)
 		if len(parts) != 2 || parts[0] != "Bearer" {
 			http.Error(w, "Invalid Authorization header", http.StatusUnauthorized)
 			return
 		}
+
 		claims, err := auth.ParseToken(parts[1])
 		if err != nil {
 			http.Error(w, "Invalid or Expired Token", http.StatusUnauthorized)
